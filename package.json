@@ -1,0 +1,30 @@
+{
+  "name": "chatnus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ChatNUS: antarmuka web + backend lokal Node.js/TypeScript (terminal, gateway combo, quota, token saver, skill, install AI agent)",
+  "main": "dist/server.js",
+  "bin": {
+    "chatnus": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "npm run build && node dist/server.js",
+    "dev": "tsx watch src/server.ts",
+    "typecheck": "tsc -p . --noEmit",
+    "cli": "node dist/cli.js",
+    "token": "node dist/cli.js token",
+    "patch:frontend": "node scripts/patch-frontend.mjs",
+    "test": "npm run build && node scripts/smoke-test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0"
+  },
+  "optionalDependencies": {
+    "tsx": "^4.19.0"
+  }
+}
